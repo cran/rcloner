@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Getting started with rcloner</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Getting started with rcloner</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(rcloner)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>has_rclone <span class="ot">&lt;-</span> <span class="fu">rclone_available</span>()</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>has_rclone) {</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">&quot;rclone is not installed on this system. &quot;</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>          <span class="st">&quot;Code chunks that require rclone are skipped. &quot;</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>          <span class="st">&quot;Install with install_rclone().&quot;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>}</span></code></pre></div>
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p><code>rcloner</code> provides an R interface to <a href="https://rclone.org">rclone</a>, a command-line program that
+supports over 40 cloud storage backends, including:</p>
+<ul>
+<li><strong>S3-compatible</strong> stores: Amazon S3, MinIO, Ceph,
+Cloudflare R2, Backblaze B2, …</li>
+<li><strong>Google Cloud Storage</strong> and Google Drive</li>
+<li><strong>Azure Blob Storage</strong></li>
+<li><strong>Dropbox</strong>, <strong>OneDrive</strong>,
+<strong>Box</strong>, and many others</li>
+</ul>
+<p>All file operations (copy, sync, list, move, delete, …) use the same
+consistent interface regardless of the storage backend.</p>
+</div>
+<div id="installation" class="section level2">
+<h2>Installation</h2>
+<p>Install from CRAN:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;rcloner&quot;</span>)</span></code></pre></div>
+<p>Or the development version from GitHub:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co"># install.packages(&quot;pak&quot;)</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">&quot;boettiger-lab/rcloner&quot;</span>)</span></code></pre></div>
+<div id="installing-the-rclone-binary" class="section level3">
+<h3>Installing the rclone binary</h3>
+<p><code>rcloner</code> automatically locates a system-installed rclone
+binary. If rclone is not already on your <code>PATH</code>, install it
+with:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">install_rclone</span>()</span></code></pre></div>
+<p>This downloads the appropriate pre-built binary from <a href="https://downloads.rclone.org" class="uri">https://downloads.rclone.org</a> for your operating system
+and architecture and stores it in a user-writable directory — no system
+privileges required.</p>
+<p>Check the installed version:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">rclone_version</span>()</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; rclone v1.60.1-DEV</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; - os/version: ubuntu 24.04 (64 bit)</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; - os/kernel: 6.14.0-32-generic (x86_64)</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; - os/type: linux</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; - os/arch: amd64</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; - go/version: go1.22.2</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; - go/linking: dynamic</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; - go/tags: none</span></span></code></pre></div>
+</div>
+</div>
+<div id="configuring-a-remote" class="section level2">
+<h2>Configuring a remote</h2>
+<p><code>rcloner</code> manages cloud storage credentials through
+<em>remotes</em>, which are named configurations stored in rclone’s
+config file.</p>
+<div id="amazon-s3" class="section level3">
+<h3>Amazon S3</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">rclone_config_create</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="st">&quot;aws&quot;</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">type     =</span> <span class="st">&quot;s3&quot;</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">provider =</span> <span class="st">&quot;AWS&quot;</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">access_key_id     =</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;AWS_ACCESS_KEY_ID&quot;</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  <span class="at">secret_access_key =</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;AWS_SECRET_ACCESS_KEY&quot;</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  <span class="at">region            =</span> <span class="st">&quot;us-east-1&quot;</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="minio-s3-compatible" class="section level3">
+<h3>MinIO / S3-compatible</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">rclone_config_create</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="st">&quot;minio&quot;</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">type     =</span> <span class="st">&quot;s3&quot;</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="at">provider =</span> <span class="st">&quot;Minio&quot;</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="at">access_key_id     =</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;MINIO_ACCESS_KEY&quot;</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  <span class="at">secret_access_key =</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;MINIO_SECRET_KEY&quot;</span>),</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>  <span class="at">endpoint          =</span> <span class="st">&quot;https://minio.example.com&quot;</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="listing-configured-remotes" class="section level3">
+<h3>Listing configured remotes</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">rclone_listremotes</span>()</span></code></pre></div>
+</div>
+</div>
+<div id="listing-objects" class="section level2">
+<h2>Listing objects</h2>
+<p><code>rclone_ls()</code> returns a data frame of objects at a given
+path.</p>
+<div id="local-paths-no-credentials-needed" class="section level3">
+<h3>Local paths (no credentials needed)</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># List a local directory</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">rclone_ls</span>(<span class="fu">tempdir</span>(), <span class="at">files_only =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; [1] Path     Name     Size     MimeType ModTime  IsDir   </span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; &lt;0 rows&gt; (or 0-length row.names)</span></span></code></pre></div>
+</div>
+<div id="remote-paths" class="section level3">
+<h3>Remote paths</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># List a bucket on a configured remote</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="fu">rclone_ls</span>(<span class="st">&quot;aws:my-bucket&quot;</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co"># Recursive listing</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="fu">rclone_ls</span>(<span class="st">&quot;aws:my-bucket/data/&quot;</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co"># Directories only</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="fu">rclone_lsd</span>(<span class="st">&quot;aws:my-bucket&quot;</span>)</span></code></pre></div>
+<p><code>rclone_ls()</code> parses <code>rclone lsjson</code> output and
+returns a data frame with columns <code>Path</code>, <code>Name</code>,
+<code>Size</code>, <code>MimeType</code>, <code>ModTime</code>, and
+<code>IsDir</code>.</p>
+</div>
+</div>
+<div id="copying-and-syncing-files" class="section level2">
+<h2>Copying and syncing files</h2>
+<div id="copy" class="section level3">
+<h3>Copy</h3>
+<p><code>rclone_copy()</code> copies files from source to destination,
+skipping identical files. It never deletes destination files.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>src  <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>dest <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">dir.create</span>(src)</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="fu">dir.create</span>(dest)</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="st">&quot;hello from rcloner&quot;</span>, <span class="fu">file.path</span>(src, <span class="st">&quot;readme.txt&quot;</span>))</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="fu">rclone_copy</span>(src, dest)</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="fu">list.files</span>(dest)</span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt; [1] &quot;readme.txt&quot;</span></span></code></pre></div>
+</div>
+<div id="copy-tofrom-the-cloud" class="section level3">
+<h3>Copy to/from the cloud</h3>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="co"># Upload a local directory to S3</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">rclone_copy</span>(<span class="st">&quot;/local/data&quot;</span>, <span class="st">&quot;aws:my-bucket/data&quot;</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co"># Download a file from S3</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="fu">rclone_copy</span>(<span class="st">&quot;aws:my-bucket/report.csv&quot;</span>, <span class="st">&quot;/local/downloads/&quot;</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co"># Copy a URL directly to cloud storage (no local intermediate)</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="fu">rclone_copyurl</span>(</span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>  <span class="st">&quot;https://raw.githubusercontent.com/tidyverse/readr/main/inst/extdata/mtcars.csv&quot;</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>  <span class="st">&quot;aws:my-bucket/mtcars.csv&quot;</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="sync" class="section level3">
+<h3>Sync</h3>
+<p><code>rclone_sync()</code> makes the destination <em>identical</em>
+to the source, deleting destination files that are not in the source.
+Use with care.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">rclone_sync</span>(<span class="st">&quot;aws:my-bucket/data&quot;</span>, <span class="st">&quot;/local/backup&quot;</span>)</span></code></pre></div>
+</div>
+<div id="move" class="section level3">
+<h3>Move</h3>
+<p><code>rclone_move()</code> copies files and then deletes the
+source.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">rclone_move</span>(<span class="st">&quot;aws:staging/file.csv&quot;</span>, <span class="st">&quot;aws:archive/2024/file.csv&quot;</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="other-file-operations" class="section level2">
+<h2>Other file operations</h2>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="co"># Read a remote file into R</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>contents <span class="ot">&lt;-</span> <span class="fu">rclone_cat</span>(<span class="st">&quot;aws:my-bucket/config.yaml&quot;</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co"># Get metadata for an object</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="fu">rclone_stat</span>(<span class="st">&quot;aws:my-bucket/data.csv&quot;</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a><span class="co"># Total size of a path</span></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="fu">rclone_size</span>(<span class="st">&quot;aws:my-bucket&quot;</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" tabindex="-1"></a><span class="co"># Create a bucket/directory</span></span>
+<span id="cb15-11"><a href="#cb15-11" tabindex="-1"></a><span class="fu">rclone_mkdir</span>(<span class="st">&quot;aws:new-bucket&quot;</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" tabindex="-1"></a><span class="co"># Delete files (keeps directories)</span></span>
+<span id="cb15-14"><a href="#cb15-14" tabindex="-1"></a><span class="fu">rclone_delete</span>(<span class="st">&quot;aws:my-bucket/old-data/&quot;</span>)</span>
+<span id="cb15-15"><a href="#cb15-15" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" tabindex="-1"></a><span class="co"># Remove a path and all its contents</span></span>
+<span id="cb15-17"><a href="#cb15-17" tabindex="-1"></a><span class="fu">rclone_purge</span>(<span class="st">&quot;aws:my-bucket/scratch&quot;</span>)</span>
+<span id="cb15-18"><a href="#cb15-18" tabindex="-1"></a></span>
+<span id="cb15-19"><a href="#cb15-19" tabindex="-1"></a><span class="co"># Generate a public link (where supported)</span></span>
+<span id="cb15-20"><a href="#cb15-20" tabindex="-1"></a><span class="fu">rclone_link</span>(<span class="st">&quot;aws:my-bucket/report.html&quot;</span>)</span>
+<span id="cb15-21"><a href="#cb15-21" tabindex="-1"></a></span>
+<span id="cb15-22"><a href="#cb15-22" tabindex="-1"></a><span class="co"># Get storage quota info</span></span>
+<span id="cb15-23"><a href="#cb15-23" tabindex="-1"></a><span class="fu">rclone_about</span>(<span class="st">&quot;aws:&quot;</span>)</span></code></pre></div>
+</div>
+<div id="using-the-low-level-rclone-wrapper" class="section level2">
+<h2>Using the low-level rclone() wrapper</h2>
+<p>Every rclone subcommand is accessible via the <code>rclone()</code>
+function, which accepts a character vector of arguments:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="co"># Equivalent to: rclone version</span></span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="fu">rclone</span>(<span class="st">&quot;version&quot;</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co"># Run any rclone command</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="fu">rclone</span>(<span class="fu">c</span>(<span class="st">&quot;check&quot;</span>, <span class="st">&quot;aws:bucket&quot;</span>, <span class="st">&quot;/local/backup&quot;</span>, <span class="st">&quot;--one-way&quot;</span>))</span></code></pre></div>
+</div>
+<div id="migrating-from-minioclient" class="section level2">
+<h2>Migrating from minioclient</h2>
+<p>If you are migrating from the <code>minioclient</code> package, the
+function mapping is:</p>
+<table>
+<thead>
+<tr class="header">
+<th><code>minioclient</code></th>
+<th><code>rcloner</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>mc_alias_set()</code></td>
+<td><code>rclone_config_create()</code></td>
+</tr>
+<tr class="even">
+<td><code>mc_cp()</code></td>
+<td><code>rclone_copy()</code></td>
+</tr>
+<tr class="odd">
+<td><code>mc_mv()</code></td>
+<td><code>rclone_move()</code></td>
+</tr>
+<tr class="even">
+<td><code>mc_mirror()</code></td>
+<td><code>rclone_sync()</code></td>
+</tr>
+<tr class="odd">
+<td><code>mc_ls()</code></td>
+<td><code>rclone_ls()</code></td>
+</tr>
+<tr class="even">
+<td><code>mc_cat()</code></td>
+<td><code>rclone_cat()</code></td>
+</tr>
+<tr class="odd">
+<td><code>mc_mb()</code></td>
+<td><code>rclone_mkdir()</code></td>
+</tr>
+<tr class="even">
+<td><code>mc_rb()</code></td>
+<td><code>rclone_purge()</code></td>
+</tr>
+<tr class="odd">
+<td><code>mc_rm()</code></td>
+<td><code>rclone_delete()</code></td>
+</tr>
+<tr class="even">
+<td><code>mc_du()</code></td>
+<td><code>rclone_size()</code></td>
+</tr>
+<tr class="odd">
+<td><code>mc_stat()</code></td>
+<td><code>rclone_stat()</code></td>
+</tr>
+<tr class="even">
+<td><code>mc()</code></td>
+<td><code>rclone()</code></td>
+</tr>
+</tbody>
+</table>
+<p>The main difference is that <code>rcloner</code> uses
+<em>remotes</em> (e.g. <code>&quot;aws:bucket&quot;</code>) rather than
+<em>aliases</em> (e.g. <code>&quot;alias/bucket&quot;</code>). Remote
+configuration is done with <code>rclone_config_create()</code> instead
+of <code>mc_alias_set()</code>.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
